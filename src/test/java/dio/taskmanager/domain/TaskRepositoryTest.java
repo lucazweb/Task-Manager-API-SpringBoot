@@ -23,7 +23,7 @@ public abstract class TaskRepositoryTest {
 
     @Test
     void should_save_and_retrive_task_by_id() {
-        var task = new Task("Estudar Design Patterns", String.valueOf(Optional.empty()));
+        var task = new Task("Estudar Design Patterns", Optional.empty());
         var saved = repository.save(task);
         Optional<Task> result = repository.findById(saved.getId());
         assertNotNull(result);
@@ -31,9 +31,9 @@ public abstract class TaskRepositoryTest {
 
     @Test
     void should_return_task_list() {
-        var task1 = new Task("Estudar Design Patterns", String.valueOf(Optional.empty()));
-        var task2 = new Task("Preparar mais café", String.valueOf(Optional.empty()));
-        var task3 = new Task("Estudar Nodejs", String.valueOf(Optional.empty()));
+        var task1 = new Task("Estudar Design Patterns", Optional.empty());
+        var task2 = new Task("Preparar mais café", Optional.empty());
+        var task3 = new Task("Estudar Nodejs", Optional.empty());
 
         repository.save(task1);
         repository.save(task2);
@@ -49,7 +49,7 @@ public abstract class TaskRepositoryTest {
 
     @Test
     void should_delete_task_successfully() {
-        var task1 = new Task("Estudar Design Patterns", String.valueOf(Optional.empty()));
+        var task1 = new Task("Estudar Design Patterns", Optional.empty());
         repository.save(task1);
         repository.delete(task1.getId());
         Optional<Task> result = repository.findById(task1.getId());
