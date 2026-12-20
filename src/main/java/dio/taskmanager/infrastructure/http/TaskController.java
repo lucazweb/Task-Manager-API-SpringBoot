@@ -2,15 +2,17 @@ package dio.taskmanager.infrastructure.http;
 
 import dio.taskmanager.GetTaskByIdUseCase;
 import dio.taskmanager.application.CreateTaskUseCase;
+import dio.taskmanager.application.DeleteTaskUseCase;
 import dio.taskmanager.application.GetTasksUseCase;
-import dio.taskmanager.application.input.CreateTaskInput;
+import dio.taskmanager.application.UpdateTaskUseCase;
 import dio.taskmanager.domain.TaskId;
 import dio.taskmanager.infrastructure.http.request.CreateTaskRequest;
+import dio.taskmanager.infrastructure.http.request.UpdateTaskRequest;
 import dio.taskmanager.infrastructure.http.response.TaskResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -19,12 +21,23 @@ public class TaskController {
     private final CreateTaskUseCase createTaskUseCase;
     private final GetTasksUseCase getTasksUseCase;
     private final GetTaskByIdUseCase getTaskByIdUseCase;
+    private final DeleteTaskUseCase deleteTaskUseCase;
+    private final UpdateTaskUseCase updateTaskUseCase;
 
-    public TaskController(CreateTaskUseCase createTaskUseCase, GetTasksUseCase getTasksUseCase, GetTaskByIdUseCase getTaskByIdUseCase) {
+
+    public TaskController(
+            CreateTaskUseCase createTaskUseCase,
+            GetTasksUseCase getTasksUseCase,
+            GetTaskByIdUseCase getTaskByIdUseCase,
+            DeleteTaskUseCase deleteTaskUsecase,
+            UpdateTaskUseCase updateTaskUseCase
+    ) {
 
         this.createTaskUseCase = createTaskUseCase;
         this.getTasksUseCase = getTasksUseCase;
         this.getTaskByIdUseCase = getTaskByIdUseCase;
+        this.deleteTaskUseCase = deleteTaskUsecase;
+        this.updateTaskUseCase = updateTaskUseCase;
     }
 
 
@@ -43,6 +56,19 @@ public class TaskController {
     @GetMapping("/{id}")
     TaskResponse read(@PathVariable UUID id) {
         var output = getTaskByIdUseCase.execute(new TaskId(id));
+        return TaskResponse.from(output);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void delete(@PathVariable UUID id) {
+        deleteTaskUseCase.execute(new TaskId((id)));
+    }
+
+    @PatchMapping("/{id}")
+    TaskResponse update(@PathVariable UUID id, @RequestBody UpdateTaskRequest request) {
+        var input = request.toInput();
+        var output = updateTaskUseCase.execute(new TaskId(id), input);
         return TaskResponse.from(output);
     }
 
