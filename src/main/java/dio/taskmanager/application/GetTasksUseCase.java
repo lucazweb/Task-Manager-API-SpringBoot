@@ -3,9 +3,11 @@ package dio.taskmanager.application;
 import dio.taskmanager.application.output.TaskOutput;
 import dio.taskmanager.domain.Task;
 import dio.taskmanager.domain.TaskRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class GetTasksUseCase {
     private final TaskRepository repository;
 

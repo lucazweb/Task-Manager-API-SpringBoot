@@ -5,9 +5,11 @@ import dio.taskmanager.domain.Task;
 import dio.taskmanager.domain.TaskId;
 import dio.taskmanager.domain.TaskNotFoundException;
 import dio.taskmanager.domain.TaskRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Service
 public class GetTaskByIdUseCase {
     private final TaskRepository repository;
 
@@ -16,7 +18,7 @@ public class GetTaskByIdUseCase {
         this.repository = repository;
     }
 
-    public TaskOutput getByIdUseCase (TaskId id) {
+    public TaskOutput execute (TaskId id) {
         return this.repository.findById(id).map(TaskOutput::from).orElseThrow(() -> new TaskNotFoundException(id));
     }
 }
